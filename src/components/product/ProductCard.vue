@@ -1,5 +1,5 @@
 <template>
-  <router-link :to="`/product/${product.slug}`" class="group flex flex-col h-full border border-divider bg-bg">
+  <router-link :to="`/product/${product.slug}`" class="product-card group flex flex-col h-full border border-divider bg-bg">
     <div class="relative">
       <div class="aspect-square overflow-hidden bg-surface">
         <!-- width/height : le ratio est réservé avant le chargement, la grille
@@ -28,7 +28,9 @@
     </div>
 
     <div class="p-5 flex flex-col gap-2 flex-1">
-      <p v-if="product.category" class="text-[11px] font-extrabold uppercase tracking-wide text-accent-700">{{ product.category.name }}</p>
+      <!-- Sur Masterscreen les titres sont souvent le seul modèle (« 1.3 ») : la marque les rend lisibles. -->
+      <p v-if="theme && product.brand" class="text-[11px] font-extrabold uppercase tracking-wide text-accent-700">{{ product.brand.name }}</p>
+      <p v-else-if="product.category" class="text-[11px] font-extrabold uppercase tracking-wide text-accent-700">{{ product.category.name }}</p>
       <p class="text-sm font-bold leading-snug flex-1 line-clamp-2 text-ink">
         {{ product.title }}
       </p>
@@ -69,6 +71,7 @@ import { useCartStore } from '@/stores/cartStore'
 import { useFormatPrice } from '@/composables/useFormatPrice'
 import { useImageUrl } from '@/composables/useImageUrl'
 import { content } from '@/config/content'
+import { theme } from '@/themes'
 import { PlusIcon } from '@heroicons/vue/24/solid'
 
 const props = defineProps({ product: { type: Object, required: true } })

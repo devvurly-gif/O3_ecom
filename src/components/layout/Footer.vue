@@ -1,5 +1,5 @@
 <template>
-  <footer class="bg-bg border-t-2 border-divider">
+  <footer class="site-footer bg-bg border-t-2 border-divider">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
       <div class="grid gap-10" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))">
         <!-- Brand -->

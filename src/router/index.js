@@ -1,10 +1,13 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { theme } from '@/themes'
 
 const routes = [
   {
     path: '/',
     name: 'home',
-    component: () => import('@/pages/HomePage.vue'),
+    component: theme === 'masterscreen'
+      ? () => import('@/themes/masterscreen/Home.vue')
+      : () => import('@/pages/HomePage.vue'),
   },
   {
     path: '/shop',

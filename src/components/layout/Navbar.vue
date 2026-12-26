@@ -1,5 +1,5 @@
 <template>
-  <header class="sticky top-0 z-40 bg-bg border-b-2 border-[color:var(--color-divider)]">
+  <header class="site-header sticky top-0 z-40 bg-bg border-b-2 border-[color:var(--color-divider)]">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="flex flex-wrap items-center gap-x-6 gap-y-2 py-3">
         <!-- Logo -->

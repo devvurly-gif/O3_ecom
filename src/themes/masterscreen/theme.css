@@ -1,0 +1,74 @@
+/* Masterscreen : bleu nuit, rouge du logo, angles arrondis. Tout est limité à data-theme. */
+[data-theme='masterscreen'] {
+  --ms-night: #0b1020;
+  --ms-night-2: #161d33;
+  --ms-glow: #38d6f5;
+  --color-ink: #10162b;
+  --color-surface: #f2f4f9;
+  --color-divider: #dde1ec;
+  --color-neutral-100: #f2f4f9;
+}
+
+[data-theme='masterscreen'] body,
+[data-theme='masterscreen'] h1,
+[data-theme='masterscreen'] h2,
+[data-theme='masterscreen'] h3,
+[data-theme='masterscreen'] .btn,
+[data-theme='masterscreen'] .card-title {
+  font-family: 'Space Grotesk', 'Archivo', sans-serif;
+}
+
+/* En-tête et pied de page : on inverse les couleurs, les utilitaires suivent. */
+[data-theme='masterscreen'] .site-header,
+[data-theme='masterscreen'] .site-footer {
+  --color-bg: var(--ms-night);
+  --color-ink: #ffffff;
+  --color-surface: var(--ms-night-2);
+  --color-divider: rgb(255 255 255 / 0.12);
+  --color-neutral-100: var(--ms-night-2);
+  --color-neutral-500: #8d96b3;
+  --color-neutral-600: #9aa3bf;
+  --color-neutral-700: #b9c0d6;
+  color: #ffffff;
+}
+[data-theme='masterscreen'] .site-header { border-bottom-width: 1px; }
+[data-theme='masterscreen'] .site-footer { border-top: 0; }
+[data-theme='masterscreen'] .hr { height: 1px; }
+
+[data-theme='masterscreen'] .btn,
+[data-theme='masterscreen'] .input { border-radius: 10px; }
+[data-theme='masterscreen'] .btn-primary { color: #ffffff; }
+[data-theme='masterscreen'] .tag { border-radius: 999px; }
+
+[data-theme='masterscreen'] .product-card {
+  border-radius: 18px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+[data-theme='masterscreen'] .product-card:hover {
+  transform: translateY(-3px);
+  border-color: #c3c9dc;
+  box-shadow: 0 14px 30px rgb(11 16 32 / 0.12);
+}
+[data-theme='masterscreen'] .product-card:hover .btn-primary { background: var(--color-accent-600); }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='masterscreen'] .product-card { transition: none; }
+}
+
+/* Téléphone : logo et icônes sur une ligne, menu compact dessous. */
+@media (max-width: 640px) {
+  [data-theme='masterscreen'] .site-header nav {
+    order: 3;
+    width: 100%;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 0;
+  }
+  [data-theme='masterscreen'] .site-header nav > a,
+  [data-theme='masterscreen'] .site-header nav > div > button {
+    padding: 6px 0;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
