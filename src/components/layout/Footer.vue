@@ -7,7 +7,7 @@
           <div class="flex items-center gap-2 mb-4">
             <img v-if="shop.logo" :src="logoUrl" :alt="shopName" width="34" height="34" loading="lazy" decoding="async" class="h-[34px] w-[34px] object-cover" />
             <div v-else-if="theme === 'qualitools'" class="flex h-[34px] w-[34px] items-center justify-center rounded-[3px] bg-accent-500">
-              <WrenchScrewdriverIcon class="h-5 w-5" aria-hidden="true" />
+              <SigleQualitools class="h-5 w-5" />
             </div>
             <div v-else class="flex h-[34px] w-[34px] items-center justify-center bg-accent-500 text-bg font-extrabold text-sm">O3</div>
             <span class="text-lg font-extrabold text-ink">{{ shopName }}</span>
@@ -55,8 +55,9 @@
 <script setup>
 import { inject, computed } from 'vue'
 import { useImageUrl } from '@/composables/useImageUrl'
-import { EnvelopeIcon, PhoneIcon, MapPinIcon, WrenchScrewdriverIcon } from '@heroicons/vue/24/outline'
+import { EnvelopeIcon, PhoneIcon, MapPinIcon } from '@heroicons/vue/24/outline'
 import { theme } from '@/themes'
+import SigleQualitools from '@/themes/qualitools/Sigle.vue'
 import { useShopContact } from '@/composables/useShopContact'
 import { content } from '@/config/content'
 

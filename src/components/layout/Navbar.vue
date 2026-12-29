@@ -6,7 +6,7 @@
         <router-link to="/" class="flex-1 flex items-center gap-2 mr-2">
           <img v-if="shop.logo" :src="logoUrl" :alt="shopName" width="34" height="34" decoding="async" class="h-[34px] w-[34px] object-cover" />
           <div v-else-if="theme === 'qualitools'" class="flex h-[34px] w-[34px] items-center justify-center rounded-[3px] bg-accent-500">
-            <WrenchScrewdriverIcon class="h-5 w-5" aria-hidden="true" />
+            <SigleQualitools class="h-5 w-5" />
           </div>
           <div v-else class="flex h-[34px] w-[34px] items-center justify-center bg-accent-500 text-bg font-extrabold text-sm">
             O3
@@ -144,8 +144,9 @@ import { useCategoryStore } from '@/stores/categoryStore'
 import { usePromoStore } from '@/stores/promoStore'
 import { useImageUrl } from '@/composables/useImageUrl'
 import { formatPrice } from '@/composables/useFormatPrice'
-import { ShoppingBagIcon, MagnifyingGlassIcon, ChevronDownIcon, WrenchScrewdriverIcon } from '@heroicons/vue/24/outline'
+import { ShoppingBagIcon, MagnifyingGlassIcon, ChevronDownIcon } from '@heroicons/vue/24/outline'
 import { theme } from '@/themes'
+import SigleQualitools from '@/themes/qualitools/Sigle.vue'
 
 const router = useRouter()
 const route = useRoute()

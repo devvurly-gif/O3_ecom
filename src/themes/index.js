@@ -18,7 +18,7 @@ const POLICES = {
 }
 
 const TITRES = {
-  qualitools: 'QualiTools — Outillage & quincaillerie',
+  qualitools: 'QualiTools — Pompage & irrigation',
 }
 
 export const theme =

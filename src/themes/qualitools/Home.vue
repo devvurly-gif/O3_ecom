@@ -6,20 +6,20 @@
     <section class="qt-hero text-white">
       <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         <p class="qt-condensed text-base font-bold uppercase tracking-[0.18em] text-[color:var(--qt-yellow)]">
-          Outillage &amp; quincaillerie
+          Pompage &amp; irrigation
         </p>
-        <h1 class="mt-3 max-w-3xl text-5xl uppercase leading-[0.95] sm:text-7xl">L'outillage qui tient le chantier</h1>
+        <h1 class="mt-3 max-w-3xl text-5xl uppercase leading-[0.95] sm:text-7xl">L'eau là où vous en avez besoin</h1>
         <p class="mt-5 max-w-xl text-base text-[#c6c8cc] sm:text-lg">
-          Outils à main, électroportatif, visserie et protection. Cherchez par nom ou par référence, commandez en ligne.
+          Pompes immergées et matériel d'irrigation. Cherchez par modèle, puissance ou référence, commandez en ligne.
         </p>
 
         <form class="mt-8 flex max-w-2xl gap-2 rounded-[4px] bg-white p-2" role="search" @submit.prevent="rechercher">
-          <label for="qt-recherche" class="sr-only">Produit ou référence recherché</label>
+          <label for="qt-recherche" class="sr-only">Pompe ou référence recherchée</label>
           <input
             id="qt-recherche"
             v-model="recherche"
             type="search"
-            placeholder="Perceuse, clé à molette, référence…"
+            placeholder="Modèle, 2CV, référence…"
             class="min-w-0 flex-1 bg-transparent px-3 text-base text-[#16181b]"
           />
           <button type="submit" class="btn btn-primary px-6 py-3">Chercher</button>
@@ -87,7 +87,7 @@
     <section class="bg-[color:var(--qt-yellow)] text-[color:var(--qt-night)]">
       <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-9 sm:px-6 lg:px-8">
         <div>
-          <h2 class="text-3xl uppercase">Une liste de chantier à commander ?</h2>
+          <h2 class="text-3xl uppercase">Un projet de forage ou d'irrigation ?</h2>
           <p class="mt-1">Passez par la commande rapide.</p>
         </div>
         <router-link to="/commande-rapide" class="btn bg-[color:var(--qt-night)] px-6 py-3 text-white">Commande rapide</router-link>
@@ -100,11 +100,11 @@
 import { computed, inject, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import {
-  BoltIcon,
   Cog6ToothIcon,
-  ShieldCheckIcon,
+  SunIcon,
   WrenchScrewdriverIcon,
 } from '@heroicons/vue/24/outline'
+import Sigle from './Sigle.vue'
 import api from '@/api/axios'
 import { useCategoryStore } from '@/stores/categoryStore'
 import ProductCard from '@/components/product/ProductCard.vue'
@@ -120,10 +120,10 @@ const bandeau = computed(() => {
 })
 
 const UNIVERS = [
-  { nom: 'Outils à main', icone: WrenchScrewdriverIcon },
-  { nom: 'Électroportatif', icone: BoltIcon },
-  { nom: 'Visserie & fixation', icone: Cog6ToothIcon },
-  { nom: 'Protection & chantier', icone: ShieldCheckIcon },
+  { nom: 'Pompes immergées', icone: Sigle },
+  { nom: 'Pompes de surface', icone: Cog6ToothIcon },
+  { nom: 'Tuyaux & raccords', icone: WrenchScrewdriverIcon },
+  { nom: 'Irrigation', icone: SunIcon },
 ]
 
 const rayons = computed(() => {
@@ -141,7 +141,7 @@ const rayons = computed(() => {
 })
 
 const etapes = [
-  { titre: 'Cherchez', texte: 'Par nom, rayon ou référence.' },
+  { titre: 'Cherchez', texte: 'Par modèle, puissance ou référence.' },
   { titre: 'Ajoutez au panier', texte: 'Le prix et la disponibilité sont affichés.' },
   { titre: 'Commandez', texte: 'En ligne ou par la commande rapide.' },
 ]
