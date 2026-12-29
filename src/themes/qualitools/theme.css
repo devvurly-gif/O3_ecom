@@ -1,0 +1,127 @@
+/*
+ * QualiTools — « Atelier pro » : anthracite, jaune chantier, angles nets.
+ * Tout est limité à data-theme : les autres boutiques ne changent pas.
+ *
+ * Le jaune se pose, il ne s'écrit pas : sur fond blanc il n'est pas lisible.
+ * Les textes d'accent sur clair sont en ambre foncé (accent-500, 5,4:1) ;
+ * les aplats jaunes portent de l'anthracite.
+ */
+[data-theme='qualitools'] {
+  --qt-night: #16181b;
+  --qt-night-2: #23262b;
+  --qt-yellow: #f5b301;
+  --qt-yellow-deep: #dea200;
+
+  --color-ink: #16181b;
+  --color-surface: #f4f4f2;
+  --color-divider: #dcdcd7;
+  --color-neutral-100: #f4f4f2;
+
+  --color-accent-100: #fdf0c8;
+  --color-accent-200: #fbe39a;
+  --color-accent-300: #f9d35c;
+  --color-accent-400: #f5b301;
+  --color-accent-500: #8a5f00;
+  --color-accent-600: #7a5300;
+  --color-accent-700: #6b4900;
+  --color-accent-800: #4f3600;
+  --color-accent-900: #332300;
+}
+
+[data-theme='qualitools'] body {
+  font-family: 'Barlow', 'Archivo', sans-serif;
+}
+
+[data-theme='qualitools'] h1,
+[data-theme='qualitools'] h2,
+[data-theme='qualitools'] h3,
+[data-theme='qualitools'] .btn,
+[data-theme='qualitools'] .qt-condensed {
+  font-family: 'Barlow Condensed', 'Archivo', sans-serif;
+  letter-spacing: 0.01em;
+}
+
+[data-theme='qualitools'] .btn {
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+[data-theme='qualitools'] .card-title { font-family: 'Barlow', sans-serif; font-weight: 700; }
+
+[data-theme='qualitools'] .btn,
+[data-theme='qualitools'] .input { border-radius: 3px; }
+[data-theme='qualitools'] .btn-primary { background: var(--qt-yellow); color: var(--qt-night); }
+[data-theme='qualitools'] .btn-primary:hover { background: var(--qt-yellow-deep); }
+[data-theme='qualitools'] .btn-primary:active { background: #c48f00; }
+
+/* Aplats d'accent (bandeau promo, compteur panier, pastilles) : jaune + anthracite. */
+[data-theme='qualitools'] .bg-accent-500 { background-color: var(--qt-yellow); color: var(--qt-night); }
+[data-theme='qualitools'] .bg-accent-700 { background-color: var(--qt-night); }
+[data-theme='qualitools'] .tag { border-radius: 2px; font-weight: 700; text-transform: uppercase; }
+[data-theme='qualitools'] .tag-accent { background: var(--qt-yellow); color: var(--qt-night); }
+
+/* En-tête et pied de page sombres : on inverse les jetons, les utilitaires suivent. */
+[data-theme='qualitools'] .site-header,
+[data-theme='qualitools'] .site-footer {
+  --color-bg: var(--qt-night);
+  --color-ink: #ffffff;
+  --color-surface: var(--qt-night-2);
+  --color-divider: rgb(255 255 255 / 0.14);
+  --color-neutral-100: var(--qt-night-2);
+  --color-neutral-500: #9a9da3;
+  --color-neutral-600: #a9acb2;
+  --color-neutral-700: #c6c8cc;
+  --color-accent-500: var(--qt-yellow);
+  color: #ffffff;
+}
+[data-theme='qualitools'] .site-header { border-bottom: 3px solid var(--qt-yellow); }
+[data-theme='qualitools'] .site-footer { border-top: 3px solid var(--qt-yellow); }
+[data-theme='qualitools'] .site-header nav > a,
+[data-theme='qualitools'] .site-header nav > div > button {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+[data-theme='qualitools'] .product-card {
+  border-radius: 4px;
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+[data-theme='qualitools'] .product-card:hover {
+  border-color: var(--qt-night);
+  box-shadow: 0 4px 0 var(--qt-yellow);
+}
+
+[data-theme='qualitools'] #route-progress { background: var(--qt-yellow) !important; }
+[data-theme='qualitools'] :focus-visible { outline-color: #8a5f00; }
+[data-theme='qualitools'] .site-header :focus-visible,
+[data-theme='qualitools'] .site-footer :focus-visible { outline-color: var(--qt-yellow); }
+
+/* Liseré de chantier : bandes jaunes et anthracite. */
+[data-theme='qualitools'] .qt-stripe {
+  height: 10px;
+  background: repeating-linear-gradient(-45deg, var(--qt-yellow) 0 14px, var(--qt-night) 14px 28px);
+}
+
+/* Téléphone : logo et icônes sur une ligne, menu compact dessous. */
+@media (max-width: 640px) {
+  [data-theme='qualitools'] .site-header nav {
+    order: 3;
+    width: 100%;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 0;
+  }
+  [data-theme='qualitools'] .site-header nav > a,
+  [data-theme='qualitools'] .site-header nav > div > button {
+    padding: 6px 0;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='qualitools'] .product-card { transition: none; }
+}
