@@ -4,6 +4,7 @@ import router from './router'
 import App from './App.vue'
 import './assets/main.css'
 import './themes/masterscreen/theme.css'
+import './themes/qualitools/theme.css'
 import { appliquerTheme } from './themes'
 import api from './api/axios'
 

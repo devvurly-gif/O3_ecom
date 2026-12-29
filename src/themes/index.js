@@ -9,6 +9,16 @@ const HOTES = {
   'masterscreen.ma': 'masterscreen',
   'www.masterscreen.ma': 'masterscreen',
   'shop.teliphoni.o3app.ma': 'masterscreen',
+  'shop.qualitools.o3app.ma': 'qualitools',
+}
+
+const POLICES = {
+  masterscreen: 'family=Space+Grotesk:wght@400;500;700',
+  qualitools: 'family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700',
+}
+
+const TITRES = {
+  qualitools: 'QualiTools — Outillage & quincaillerie',
 }
 
 export const theme =
@@ -17,8 +27,9 @@ export const theme =
 export function appliquerTheme() {
   if (!theme) return
   document.documentElement.dataset.theme = theme
+  if (TITRES[theme]) document.title = TITRES[theme]
   const police = document.createElement('link')
   police.rel = 'stylesheet'
-  police.href = 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap'
+  police.href = `https://fonts.googleapis.com/css2?${POLICES[theme]}&display=swap`
   document.head.appendChild(police)
 }

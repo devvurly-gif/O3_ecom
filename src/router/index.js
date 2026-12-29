@@ -1,13 +1,17 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { theme } from '@/themes'
 
+// Page d'accueil propre aux boutiques qui ont un thème.
+const ACCUEILS = {
+  masterscreen: () => import('@/themes/masterscreen/Home.vue'),
+  qualitools: () => import('@/themes/qualitools/Home.vue'),
+}
+
 const routes = [
   {
     path: '/',
     name: 'home',
-    component: theme === 'masterscreen'
-      ? () => import('@/themes/masterscreen/Home.vue')
-      : () => import('@/pages/HomePage.vue'),
+    component: ACCUEILS[theme] ?? (() => import('@/pages/HomePage.vue')),
   },
   {
     path: '/shop',
